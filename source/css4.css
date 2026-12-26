@@ -127,4 +127,5 @@ dialog[open],#toast div{animation:dg .4s cubic-bezier(.2,.9,.3,1)}@keyframes dg{
 }
 
 #who{display:flex;gap:8px}#who:empty{display:none}.lgn{min-height:42px!important;padding:0 16px;border-radius:21px;font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:#0b1b3a}#who .lgn:not(.go){background:#fff;border-color:transparent}
+header .wrap{min-height:58px}#per a{pointer-events:auto;color:inherit;font-weight:600;text-underline-offset:3px}.exm{display:none}
 @media(max-width:680px){header .wrap{padding-block:8px;gap:10px}.lgn{padding:0 13px}}

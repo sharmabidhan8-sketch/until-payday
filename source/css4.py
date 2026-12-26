@@ -77,6 +77,7 @@ c=c.replace('.mg{padding','.er{color:#c2185b;font-weight:600}.er:empty{display:n
 c=c.replace('input[type=checkbox]{','[hidden]{display:none!important}input[type=checkbox],input[type=radio]{',1)
 c+='''
 #who{display:flex;gap:8px}#who:empty{display:none}.lgn{min-height:42px!important;padding:0 16px;border-radius:21px;font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:#0b1b3a}#who .lgn:not(.go){background:#fff;border-color:transparent}
+header .wrap{min-height:58px}#per a{pointer-events:auto;color:inherit;font-weight:600;text-underline-offset:3px}.exm{display:none}
 @media(max-width:680px){header .wrap{padding-block:8px;gap:10px}.lgn{padding:0 13px}}
 '''
 open('css4.css','w').write(c)

@@ -1,0 +1,30 @@
+// records the real app frame by frame: time only moves when we say so, so every frame is complete and sharp
+const {chromium}=require('playwright'),{spawn}=require('child_process');const [,,name,maxF]=process.argv,W=390,H=844,D=3,FPS=30,DT=29.9;
+(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const c=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:D,hasTouch:true,serviceWorkers:'block',locale:'en-AU',timezoneId:'Australia/Sydney'});const p=await c.newPage();p.setDefaultTimeout(60000);p.on('pageerror',e=>console.log(name,'PE',e.message));
+await p.addInitScript(()=>{let now=0,id=1,rq=new Map(),ts=new Map();const D0=Date.now(),RD=Date;window.requestAnimationFrame=f=>(rq.set(id,f),id++);window.cancelAnimationFrame=i=>rq.delete(i);performance.now=()=>now;
+ window.Date=class extends RD{constructor(...a){a.length?super(...a):super(D0+now)}static now(){return D0+now}};const rs=setTimeout,rc=clearTimeout;window.setTimeout=(f,d=0,...a)=>{ts.set(id,{at:now+(+d||0),f:()=>f(...a)});return id++};window.clearTimeout=i=>{ts.delete(i)};window.setInterval=(f,d,...a)=>{const i=id++;const go=()=>{ts.set(i,{at:now+d,f:()=>{go();f(...a)}})};go();return i};window.clearInterval=i=>ts.delete(i);
+ const AN=new WeakMap();window.__step=dt=>{now+=dt;for(const [i,t] of [...ts].sort((a,b)=>a[1].at-b[1].at))if(t.at<=now&&ts.get(i)===t){ts.delete(i);try{t.f()}catch(e){console.error(e)}}
+  const q=[...rq.values()];rq.clear();for(const f of q)try{f(now)}catch(e){console.error(e)}
+  for(const a of document.getAnimations({subtree:true})){let t=AN.get(a);if(t===undefined){t=0;try{a.pause()}catch{}}else t+=dt;AN.set(a,t);const end=a.effect?.getComputedTiming().endTime??Infinity;try{if(t>=end)a.finish();else a.currentTime=t}catch{}}}});
+await p.goto('http://localhost:8125/?example');const cdp=await c.newCDPSession(p);
+await p.evaluate(()=>{const d=document.createElement('div');d.id='__t';d.popover='manual';d.style.cssText='position:fixed;inset:auto;margin:0;padding:0;border:3px solid #fff;background:#0b1b3a40;box-shadow:0 2px 14px #0006;width:44px;height:44px;border-radius:50%;pointer-events:none;opacity:0;left:0;top:0;overflow:visible';document.body.append(d);document.querySelector('#egt').textContent='Example with made-up numbers'});
+let n=0,on=false,ff=null;const step=async()=>{await p.evaluate(d=>__step(d),DT);if(on){const data=await p.screenshot({type:'jpeg',quality:96,scale:'device',animations:'allow',caret:'initial'});if(!ff.stdin.write(data))await new Promise(r=>ff.stdin.once('drain',r));if(++n>=(+maxF||1e9))throw 'max'}};
+const run=async s=>{for(let i=0;i<Math.round(s*FPS);i++)await step()};
+const dot=(x,y,o,s=1)=>p.evaluate(([x,y,o,s])=>{const d=document.getElementById('__t');try{d.hidePopover()}catch{}if(o>0)d.showPopover();d.style.opacity=o;d.style.transform=`translate(${x-22}px,${y-22}px) scale(${s})`},[x,y,o,s]);
+const tap=async s=>{const e=p.locator(s).first(),r=await e.boundingBox();const x=r.x+r.width/2,y=r.y+r.height/2;if(on){for(let i=0;i<5;i++){await dot(x,y,(i+1)/5,1.5-.12*i);await step()}}await e.evaluate(e=>e.click());if(on){for(let i=0;i<4;i++){await dot(x,y,1-i/3,.95-.05*i);await step()}await dot(0,0,0)}};
+const scroll=async(to,s)=>{const a=await p.evaluate(()=>scrollY),N=Math.round(s*FPS);for(let i=1;i<=N;i++){const q=i/N,e=q<.5?4*q**3:1-(-2*q+2)**3/2;await p.evaluate(y=>scrollTo(0,y),a+(to-a)*e);await step()}};
+const drag=async(dx,s)=>{const N=Math.round(s*FPS),y=430,x0=195-dx/2;const ev=(t,x)=>p.evaluate(([t,x,y])=>{(t==='pointerdown'?document.getElementById('gl'):window).dispatchEvent(new PointerEvent(t,{clientX:x,clientY:y,pointerType:'touch',bubbles:true}))},[t,x,y]);await ev('pointerdown',x0);for(let i=1;i<=N;i++){const q=i/N,e=q*q*(3-2*q),x=x0+dx*e;await ev('pointermove',x);await dot(x,y,Math.min(1,i/4,(N-i)/4));await step()}await ev('pointerup',x0+dx);await dot(0,0,0)};
+const pre=async()=>{await p.evaluate(()=>{const f=document.fonts;return f.ready});for(let i=0;i<40;i++){await step();await new Promise(r=>setTimeout(r,i<20?80:0))}};
+const rec=()=>{ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',FPS,'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','16','-pix_fmt','yuv420p','-r',FPS,`rec/${name}.mp4`],{stdio:['pipe','inherit','inherit']});on=true};
+const nav=k=>tap(`#nav a[href="#${k}"]`),buy=async()=>{await tap('#b-buy');await p.fill('#d-amt','38');await p.selectOption('#d-cat','eat');await tap('#d-go')};
+const settle=async k=>{await buy();await run(.5);for(let i=0;i<8;i++)await p.evaluate(()=>__step(1000));if(k)await nav(k)};
+const S={
+ home:async()=>{rec();await run(2.2);await drag(150,1.3);await run(1.6)},
+ buy:async()=>{await run(1);rec();await run(.3);await tap('#b-buy');await run(.6);await p.focus('#d-amt');for(const v of['3','38']){await p.fill('#d-amt',v);await run(.3)}await p.selectOption('#d-cat','eat');await run(1.6);await tap('#d-go');await run(3)},
+ tiles:async()=>{await settle();rec();const y=await p.evaluate(()=>document.querySelector('#t0').getBoundingClientRect().top+scrollY-140);await scroll(y,1.3);await run(1.6);await scroll(y+560,1.2);await run(1.7);const z=await p.evaluate(()=>document.querySelector('#t1').getBoundingClientRect().top+scrollY-150);await scroll(z,1.3);await run(1.8)},
+ cards:async()=>{await settle('spending');rec();await run(1.6);await nav('cards');await run(1.8);await drag(210,1.4);await run(1.4)},
+ goals:async()=>{await settle('goals');rec();await run(3)},
+ setup:async()=>{await settle('setup');rec();await run(1.4);await drag(-160,1);await run(.4);for(const a of['#8b5cf6','#00a878']){await p.evaluate(a=>{S.look.ac=a;render()},a).catch(async()=>{});await run(.2)}await run(.6)},
+ end:async()=>{await settle('goals');await run(.5);rec();await nav('home');await run(3)}};
+await pre();const t0=Date.now();try{await S[name]()}catch(e){if(e!=='max')console.log(name,'ERR',String(e.message||e).slice(0,400))}
+console.log(name,n,'frames',((Date.now()-t0)/1000).toFixed(1)+'s');if(ff){ff.stdin.end();await new Promise(r=>ff.on('close',r))}await b.close()})();

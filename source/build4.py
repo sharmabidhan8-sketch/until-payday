@@ -43,7 +43,12 @@ c("Open this page on claude.ai while signed in, then try again.","This browser i
 c("fresh.slice(0,2).forEach(a=>{","fresh.slice(0,2).forEach(a=>{site.tell(a);")
 c("$('b-wipe').hidden=MODE!=='own';","$('b-wipe').hidden=MODE!=='own';siteBtns();")
 c("MODE='own';flag(1);kept={};location.hash='home';","MODE='own';flag(1);kept={};navigator.storage?.persist?.();location.hash='home';")
-c("if($('gf').href!==u)$('gf').href=u;","if(k.fo==='Geist')$('gf').removeAttribute('href');else if($('gf').href!==u)$('gf').href=u;");k=code.index('const hot=window.site');code=code[:k]+open('site-post.js').read().replace('/*ACCOUNT*/',open('account.js').read().replace('/*FB*/null/*FB*/',json.dumps(FB)) if FB else 'const ACC=null;early=false;')+code[k:]
+c("if($('gf').href!==u)$('gf').href=u;","if(k.fo==='Geist')$('gf').removeAttribute('href');else if($('gf').href!==u)$('gf').href=u;")
+c("$('eg').hidden=MODE==='own'}","$('eg').hidden=MODE==='own'&&!DEMO}")
+c("const fail=t=>{$('egt').textContent=t}","const fail=t=>{if(!DEMO)$('egt').textContent=t}")
+c("$('per').textContent=none?'Add your card and payday to begin.':","if(none)$('per').innerHTML='Add your card to begin, or <a href=\"?example\">see an example</a>.';else $('per').textContent=")
+c("const flag=v=>{try{","const flag=v=>{if(DEMO)return;try{")
+k=code.index('const hot=window.site');code=code[:k]+open('site-post.js').read().replace('/*ACCOUNT*/',open('account.js').read().replace('/*FB*/null/*FB*/','DEMO?null:'+json.dumps(FB)) if FB else 'const ACC=null;early=false;')+open('site-example.js').read()+code[k:]
 open(O+'app.js','w').write(open('site-pre.js').read()+code)
 t=t[:i]+'<script type="module" src="app.js"></script>'+t[j+9:]
 t=re.sub(r'<meta name="claude:search"[^>]*>','<meta name="description" content="See what is left to spend until payday, check a purchase before you pay, lock spending and climb to your savings goals in a living 3D world. Your numbers stay on your device.">',t)
