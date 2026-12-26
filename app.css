@@ -81,7 +81,7 @@ main section.pg{padding-block:26px 90px}.pg h2+*{margin-top:18px}.gap{margin-top
 .pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.pre button{padding:6px 6px 10px;border-radius:16px;display:grid;gap:8px;font-size:.9rem}.pre button[aria-pressed=true]{border-color:var(--ink)}.pre button>i{height:66px;border-radius:11px;display:grid;place-items:center}.pre i i{width:34px;height:12px;border-radius:6px}
 /* dialogs */
 dialog{border:1px solid var(--line);border-radius:26px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 20px));max-height:calc(100% - 24px);padding:0}dialog::backdrop{background:#0b1b3a99}
-dialog form{display:grid;gap:16px;padding:24px}dialog .top{height:200px;overflow:hidden}
+dialog form{display:grid;gap:16px;padding:24px}.mg{padding:14px 18px;margin-top:10px}.mg .two{margin-top:8px}dialog .top{height:200px;overflow:hidden}
 .end{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:var(--bg);margin:0 -24px -24px;padding:14px 24px 20px}.end .del{margin-right:auto}
 #d-amt.xl{height:84px;font:500 2.5rem/1 var(--disp),var(--font),sans-serif;letter-spacing:-.07em}
 .ver{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:color-mix(in oklab,var(--ink) 7%,var(--bg))}.ver .dot{width:46px;height:46px}.ver b{font-size:1.15rem;display:block;line-height:1.2}
