@@ -1,4 +1,4 @@
-const V='until-payday-e7b950912a',F=["./", "app.css", "app.js", "lib/three-kit.js", "fonts/geist.woff2", "fonts/unbounded.woff2", "manifest.webmanifest", "icons/icon-192.png", "icons/badge.png"];
+const V='until-payday-2c17dfa7e6',F=["./", "app.css", "app.js", "lib/three-kit.js", "fonts/geist.woff2", "fonts/unbounded.woff2", "manifest.webmanifest", "icons/icon-192.png", "icons/badge.png"];
 addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting()))});
 addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!=='fonts').map(x=>caches.delete(x)))).then(()=>clients.claim()))});
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
