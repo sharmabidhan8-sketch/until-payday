@@ -25,7 +25,7 @@ js=t[t.rindex('<script'):];open('chk.js','w').write(js[js.index('>')+1:js.rindex
 
 # ---- the real website: same app, saves in the browser, installs, works offline
 import hashlib,os,shutil,json
-O=os.environ.get('OUT','/home/user/until-payday/');FB=json.loads(os.environ['FB']) if os.environ.get('FB') else json.load(open('fb.json')) if os.path.exists('fb.json') else None
+O=os.environ.get('OUT','/home/user/until-payday/');FB=json.loads(os.environ['FB']) if os.environ.get('FB') else json.load(open('api.json')) if os.path.exists('api.json') else None
 if O!='/home/user/until-payday/':shutil.copytree('/home/user/until-payday/icons',O+'icons',dirs_exist_ok=True)
 for d in('lib','fonts','icons'):os.makedirs(O+d,exist_ok=True)
 shutil.copy('three-kit.js','art/lib/');shutil.copy('three-kit.js',O+'lib/')
@@ -58,7 +58,7 @@ t=t.replace('<title>Until payday</title>','<title>Until payday: spending tracker
 open(O+'sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{W}</loc></url></urlset>\n')
 if FB:
     A='<div class="pan"><h2>Your data</h2>';assert t.count(A)==1;t=t.replace(A,'<div class="pan" id="acc" hidden><h2>Your account</h2><p class="m" id="acct"></p><div class="btns" style="margin:0" id="accb"></div></div>'+A)
-    t=t.replace("connect-src 'self'","connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com").replace('Your numbers stay on your device.','Your numbers stay on your device, or sign in to match them on your phone and computer.')
+    t=t.replace("connect-src 'self'","connect-src 'self' "+FB['url']).replace('Your numbers stay on your device.','Your numbers stay on your device, or sign in to match them on your phone and computer.')
 assert 'app.css' in t and 'manifest' in t and '<style' not in t
 open(O+'index.html','w').write(t)
 json.dump({'name':'Until payday','short_name':'Until payday','description':"What's left to spend until payday.",'start_url':'./','scope':'./','display':'standalone','background_color':'#48bcff','theme_color':'#48bcff','categories':['finance'],'share_target':{'action':'./?share','method':'POST','enctype':'multipart/form-data','params':{'title':'title','text':'text'}},'icons':[{'src':f'icons/icon-{s}.png','sizes':f'{s}x{s}','type':'image/png','purpose':'any'} for s in(192,512)]+[{'src':'icons/mask-512.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(O+'manifest.webmanifest','w'))

@@ -28,4 +28,4 @@ When you change any file, also change the version at the top of `sw.js`, or retu
 
 The working files are in `source/`. `python3 css4.py && python3 build4.py` puts them together. The build expects the fonts from the npm packages `@fontsource-variable/geist` and `@fontsource-variable/unbounded`, and `OUT` sets the output folder.
 
-The optional sign-in is built but switched off. It turns on when `source/fb.json` holds a Firebase web key and project ID. `source/firestore.rules` are the database rules it needs. Numbers are encrypted on the device before they are sent.
+The optional sign-in uses the small server in `source/server/`, which runs as a Cloudflare Worker with a D1 database. `source/api.json` holds its address. Numbers are encrypted on the device before they are sent, and the server never receives the password.

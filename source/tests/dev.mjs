@@ -1,0 +1,2 @@
+import {Miniflare} from 'miniflare';import {readFileSync as r} from 'fs';
+const mf=new Miniflare({modules:true,script:r('api.js','utf8'),port:8130,d1Databases:['DB'],compatibilityDate:'2025-05-01'});const db=await mf.getD1Database('DB');for(const q of r('0002_accounts.sql','utf8').split(';').map(x=>x.trim()).filter(Boolean))await db.prepare(q).run();await mf.ready;console.log('ready');process.on('SIGTERM',()=>mf.dispose().then(()=>process.exit()));
