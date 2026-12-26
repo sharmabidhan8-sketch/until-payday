@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Until payday</title>
+<meta name="description" content="See what is left to spend until payday, check a purchase before you pay, lock spending and climb to your savings goals in a living 3D world. Your numbers stay on your device.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#48bcff"><meta property="og:title" content="Until payday"><meta property="og:description" content="What's left to spend until payday, in a living 3D world."><meta property="og:image" content="icons/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Until payday">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin><link id="gf" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="eg" hidden><div class="wrap"><span id="egt">These are example numbers. Nothing here is saved.</span><button class="go" data-do="own">Use my real cards</button></div></div>
+<header><div class="wrap"><h1>Until payday</h1><nav id="nav" aria-label="Pages"></nav></div></header>
+<main>
+<section id="v-home">
+  <div id="hero"><div class="world" id="w-home" role="img"></div><div id="tags"></div>
+  <div class="txt"><div class="wrap"><p class="lead" id="hl" style="padding-top:clamp(14px,3vh,34px)"></p><p class="big" id="left"></p><p class="lead" id="per"></p><div class="acts"><button class="go" data-do="buy" id="b-buy"></button><button class="gh" data-do="lock" id="b-lock"></button></div></div></div></div>
+  <section class="pg wrap">
+    <div class="al" id="alerts" aria-live="polite"></div>
+    <div class="hi" id="hi"></div>
+    <div class="gap"><div class="hd"><h2>This month, by what it went on</h2></div><div class="tls" id="t0"></div></div>
+    <div class="gap"><div class="hd"><h2>Travel</h2><span class="m" id="trv"></span></div><div class="tls" id="t1"></div></div>
+    <div class="gap"><h2>Your limits</h2><div class="gs" id="gs"></div></div>
+    </section>
+  <div class="full"><div class="wrap"><div class="hd" style="margin:0"><h2>How the number is worked out</h2><button data-do="paid">My pay landed</button></div><div class="eq" id="sum"></div></div></div>
+</section>
+<section id="v-spending" hidden><div class="band"><div class="wrap"><div class="hd"><div class="seg" id="per3"></div><div class="seg" id="flt"></div></div>
+  <p class="lead" id="st"></p><p class="num" id="sv"></p><p id="ss"></p><svg class="bars" id="bars" role="group" aria-label="Spending by period. Choose a column to see what is in it."></svg></div></div>
+  <div class="wrap split" style="padding-top:36px;padding-bottom:90px"><div><h2>Where it went</h2><div id="brk" style="margin-top:12px"></div></div>
+  <div><h2>Every spend</h2><input id="q" type="search" placeholder="Search notes, categories, cards" aria-label="Search" style="margin:14px 0 4px"><div id="list"></div></div></div></section>
+<section id="v-cards" hidden><div class="topb"><div class="world" id="w-cards"></div><div class="txt"><div class="wrap" id="tx-cards"></div></div></div><section class="pg wrap"><div class="cards" id="cardsl"></div>
+  <div class="pan gap"><h2>What the lock can and can't do</h2><p style="max-width:68ch">A lock here stops this app from approving a spend, and makes you wait before you can undo it. It can't make a shop decline your card, because only your bank can do that. When you lock a card, freeze it in your bank's app too, then tick it off here.</p><p style="max-width:68ch">Only a nickname and the last 4 digits are ever needed. Never type a full card number, PIN, security code or bank password.</p></div></section></section>
+<section id="v-goals" hidden><div class="topb"><div class="world" id="w-goals"></div><div class="mt" aria-hidden="true"><span class="tag st" id="m-top"></span><span class="tag st" id="m-me"></span></div><div class="txt"><div class="wrap" id="tx-goals"></div></div></div><section class="pg wrap"><div id="goalsl"></div></section></section>
+<section id="v-setup" hidden><div class="topb"><div class="world" id="w-setup"></div><div class="txt"><div class="wrap" id="tx-setup"></div></div></div><section class="pg wrap"><div class="set">
+  <div class="pan"><h2>Colours and font</h2><div class="pre" id="pre"></div>
+    <div class="two"><label>Page<input type="color" id="kbg"></label><label>Sky<input type="color" id="ksk"></label><label>Highlight<input type="color" id="kac"></label><label>Text size<select id="ksz"><option value="15">Small</option><option value="16">Regular</option><option value="18">Large</option><option value="20">Extra large</option></select></label></div>
+    <label>Font<select id="kfo"></select></label></div>
+  <div class="pan"><h2>Pay and limits</h2>
+    <div class="two"><label>Pay each time<input id="spa" inputmode="decimal"></label><label>Paid every<select id="spe"><option value="7">Week</option><option value="14">2 weeks</option><option value="28">4 weeks</option><option value="0">Month</option></select></label>
+    <label>Next payday<input id="spn" type="date"></label><label>Bills each pay<input id="sbi" inputmode="decimal"></label>
+    <label>Limit a day<input id="sld" inputmode="decimal"></label><label>Limit a week<input id="slw" inputmode="decimal"></label>
+    <label>Limit a month<input id="slm" inputmode="decimal"></label><label>Travel a month<input id="slt" inputmode="decimal"></label>
+    <label>Warn me at<select id="swa"><option value="70">70% of a limit</option><option value="80">80% of a limit</option><option value="90">90% of a limit</option></select></label><label>Currency<select id="scu"></select></label></div></div>
+  <div class="pan"><h2>Locks</h2><label class="ck"><input type="checkbox" id="sau">Lock non-essentials when I pass a limit</label><label>Wait before a lock can be undone<select id="sco"><option value="1">1 minute</option><option value="10">10 minutes</option><option value="60">1 hour</option><option value="1440">1 day</option></select></label></div>
+  <div class="pan"><h2>Your data</h2><p class="m" id="dm"></p><div class="btns" style="margin:0"><button data-do="copy">Copy spending as CSV</button><button data-do="tellme" id="b-tell">Turn on alerts</button><button data-do="install" id="b-inst">Install the app</button><button data-do="backup" id="b-save">Download a backup</button><button data-do="restore">Restore a backup</button><input type="file" id="rf" accept=".json,application/json" hidden><button data-do="wipe" id="b-wipe">Delete my data</button></div></div>
+  <div class="pan" style="grid-column:1/-1"><div class="hd" style="margin:0"><h2>Categories</h2><button data-do="cat">Add a category</button></div><div class="split" id="catl"></div></div>
+</div></section></section>
+</main>
+<dialog id="dlg"></dialog><div id="toast" popover="manual" aria-live="assertive"></div><div id="tip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
