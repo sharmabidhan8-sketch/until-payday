@@ -2,9 +2,9 @@
 
 A personal spending app set in a living 3D world. It shows what is left to spend until payday, checks a purchase before you pay, locks spending for a set time and tracks savings goals.
 
-- Your numbers are saved only in your own browser. There is no server and no account.
+- Your numbers are saved in your own browser. An account is optional and keeps your devices matched; the numbers are encrypted with your password first.
 - It installs on a phone or computer and opens without internet.
-- Use **Setup → Download a backup** to move your data to another device.
+- Use **Setup → Download a backup** to keep your own copy.
 
 ## Run it on your computer
 
