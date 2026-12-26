@@ -8,6 +8,6 @@ await inn(a,1);await a.p.waitForFunction(()=>/Up to date/.test(document.querySel
 await inn(z,0,'not the password');await z.p.waitForFunction(()=>document.querySelector('#d-er')?.textContent);ok('wrong password refused',/don't match/.test(await z.t('#d-er')));await z.p.keyboard.press('Escape');
 await inn(z,0);await z.p.waitForFunction(()=>localStorage['until-payday/main']);ok('computer has the phone numbers',await z.sum()==='CommBank2000',await z.sum());
 await z.go('home');await z.p.click('#b-buy');await z.p.fill('#d-amt','25');await z.p.click('#d-go');await z.p.waitForTimeout(3500);await a.upd();ok('computer spend reaches phone',await a.sum()==='CommBank1975',await a.sum());
-await a.p.reload();await a.p.waitForTimeout(3500);await a.go('setup');ok('stays signed in',/@/.test(await a.t('#acct')));
-await a.p.click('[data-do=closeacc]');await a.p.fill('#d-pw',W);await a.p.click('#d-go');await a.p.waitForFunction(()=>/Sign in on/.test(document.querySelector('#acct').textContent));ok('test account deleted',await a.sum()==='CommBank1975');
-await z.upd();ok('other device signed out, numbers kept',/Sign in on/.test(await z.t('#acct'))&&await z.sum()==='CommBank1975');await b.close();console.log('DONE')})().catch(e=>{console.log('**FAIL**',e.message.slice(0,400));process.exit(1)})
+await a.p.reload();await a.p.waitForTimeout(3500);await a.go('setup');ok('stays logged in',/@/.test(await a.t('#acct')));
+await a.p.click('[data-do=closeacc]');await a.p.fill('#d-pw',W);await a.p.click('#d-go');await a.p.waitForFunction(()=>/Log in on/.test(document.querySelector('#acct').textContent));ok('test account deleted',await a.sum()==='CommBank1975');
+await z.upd();ok('other device logged out, numbers kept',/Log in on/.test(await z.t('#acct'))&&await z.sum()==='CommBank1975');await b.close();console.log('DONE')})().catch(e=>{console.log('**FAIL**',e.message.slice(0,400));process.exit(1)})

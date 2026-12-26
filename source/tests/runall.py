@@ -2,7 +2,7 @@ import subprocess as sp, time
 srv = [sp.Popen(['python3', '-m', 'http.server', '8123'], cwd='/home/user/until-payday', stdout=open('srv.log', 'w'), stderr=sp.STDOUT),
        sp.Popen(['python3', '-m', 'http.server', '8124'], cwd='art', stdout=sp.DEVNULL, stderr=sp.DEVNULL)]
 time.sleep(1)
-ts = {t: sp.Popen(['timeout', '58', 'node', t], stdout=sp.PIPE, stderr=sp.STDOUT, text=True) for t in ['t-au.js', 't-site.js', 't-flow.js', 't-rm.js']}
+ts = {t: sp.Popen(['timeout', '58', 'node', t], stdout=sp.PIPE, stderr=sp.STDOUT, text=True) for t in ['t-au.js', 't-site.js', 't-flow.js', 't-rm.js', 't-zero.js']}
 for t, p in ts.items():
     print('==', t)
     for l in p.communicate()[0].splitlines():

@@ -75,4 +75,8 @@ r('border-radius:20px;background:#0b1b3a;color:#fff;box-shadow:0 14px 40px #0b1b
 c=c.replace('dialog .top{height:200px','.mg{padding:14px 18px;margin-top:10px}.mg .two{margin-top:8px}dialog .top{height:200px',1)
 c=c.replace('.mg{padding','.er{color:#c2185b;font-weight:600}.er:empty{display:none}.mg{padding',1)
 c=c.replace('input[type=checkbox]{','[hidden]{display:none!important}input[type=checkbox],input[type=radio]{',1)
+c+='''
+#who{display:flex;gap:8px}#who:empty{display:none}.lgn{min-height:42px!important;padding:0 16px;border-radius:21px;font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:#0b1b3a}#who .lgn:not(.go){background:#fff;border-color:transparent}
+@media(max-width:680px){header .wrap{padding-block:8px;gap:10px}.lgn{padding:0 13px}}
+'''
 open('css4.css','w').write(c)
