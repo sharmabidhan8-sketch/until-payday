@@ -23,3 +23,9 @@ In the repository, open **Settings → Pages**, choose **Deploy from a branch**,
 When you change any file, also change the version at the top of `sw.js`, or returning visitors keep the old copy.
 
 3D is drawn with [three.js](https://threejs.org) (MIT licence). Fonts are Geist and Unbounded (SIL Open Font Licence).
+
+## Changing the app
+
+The working files are in `source/`. `python3 css4.py && python3 build4.py` puts them together. The build expects the fonts from the npm packages `@fontsource-variable/geist` and `@fontsource-variable/unbounded`, and `OUT` sets the output folder.
+
+The optional sign-in is built but switched off. It turns on when `source/fb.json` holds a Firebase web key and project ID. `source/firestore.rules` are the database rules it needs. Numbers are encrypted on the device before they are sent.

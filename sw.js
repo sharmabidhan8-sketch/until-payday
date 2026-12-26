@@ -1,4 +1,4 @@
-const V='until-payday-cb62f5b559',F=["./", "app.css", "app.js", "lib/three-kit.js", "fonts/geist.woff2", "fonts/unbounded.woff2", "manifest.webmanifest", "icons/icon-192.png", "icons/badge.png"];
+const V='until-payday-b6b59c1d4b',F=["./", "app.css", "app.js", "lib/three-kit.js", "fonts/geist.woff2", "fonts/unbounded.woff2", "manifest.webmanifest", "icons/icon-192.png", "icons/badge.png"];
 addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting()))});
 addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x!=='fonts').map(x=>caches.delete(x)))).then(()=>clients.claim()))});
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method==='POST'&&u.origin===location.origin&&u.searchParams.has('share'))return e.respondWith(e.request.formData().catch(()=>null).then(f=>Response.redirect('./#msg='+encodeURIComponent([f?.get('title'),f?.get('text')].filter(x=>typeof x==='string'&&x).join('\n').slice(0,4000)),303)));

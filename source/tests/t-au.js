@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const c=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'en-AU'});const p=await c.newPage();p.setDefaultTimeout(9000);
+p.on('pageerror',e=>console.log('PE',e.message));p.on('console',m=>m.type()==='error'&&console.log('ERR',m.text().slice(0,200)));const urls=[];p.on('request',r=>{if(r.isNavigationRequest())urls.push(r.method()+' '+r.url().slice(0,90))});
+await p.goto('http://localhost:8123/');await p.waitForTimeout(2500);await p.click('[data-do=own]');console.log('currencies',await p.$$eval('#d-cu option',o=>o.map(x=>x.value).join(' ')));
+for(const [k,x] of Object.entries({n1:'CommBank',l1:'1234',b1:'2000',n2:'Save',l2:'5678',b2:'500',pa:'3000',pb:'300',m1:'1500'}))if(await p.$('#d-'+k))await p.fill('#d-'+k,x);
+await p.fill('#d-pn',new Date(Date.now()+6*864e5).toISOString().slice(0,10));await p.click('#d-go');await p.waitForTimeout(700);
+const L=()=>p.textContent('#left');console.log('start',await L());
+const d=n=>{const x=new Date(Date.now()-n*864e5);return [x.getDate(),x.getMonth()+1,x.getFullYear()].map(v=>String(v).padStart(2,'0')).join('/')};
+await p.evaluate(()=>location.hash='spending');await p.waitForTimeout(500);let n=0;for(const x of await p.$$('[data-do=msg]'))if(await x.isVisible()){await x.click();n++;break}console.log('button on Spending',n);
+await p.fill('#d-msg',`You spent $45.20 at Woolworths on ${d(1)} using card ending 1234\n\nYou spent $18.40 at UBER *EATS on ${d(0)} using card ending 5678\n\nYour code is 482913`);await p.screenshot({path:'msg.png'});
+console.log('picked',await p.$$eval('#d-ml select',s=>s.map(x=>x.selectedOptions[0].text).join(' / ')));await p.click('#d-go');await p.waitForTimeout(500);console.log('added:',await p.textContent('#toast'));
+await p.evaluate(()=>document.querySelector('[data-do=msg]').click());await p.fill('#d-msg',`You spent $45.20 at Woolworths on ${d(1)} using card ending 1234`);console.log('same again:',await p.textContent('#d-ml'),'button off',await p.isDisabled('#d-go'));await p.keyboard.press('Escape');
+await p.evaluate(()=>location.hash='cards');await p.waitForTimeout(500);await p.evaluate(()=>document.querySelector('[data-do=csv]').click());
+await p.fill('#d-paste',`${d(0)},"-45.20","WOOLWORTHS 1234 SYDNEY NS AUS Card xx1234 Value Date: ${d(1)}","+1200.55"\n${d(2)},"-12.99","NETFLIX.COM Melbourne AU AUS Card xx1234 Value Date: ${d(3)}","+1245.75"\n${d(3)},"+3000.00","Salary ACME","+1258.74"`);console.log('CSV:',await p.textContent('#m-pv'));await p.keyboard.press('Escape');
+await p.evaluate(()=>navigator.serviceWorker.ready);await p.reload();await p.waitForTimeout(2500);console.log('home',await L());urls.length=0;
+const q=await c.newPage();q.on('request',r=>{if(r.isNavigationRequest())urls.push(r.method()+' '+r.url().slice(0,90))});await q.setContent('<form method=post enctype="multipart/form-data" action="http://localhost:8123/?share"><input name=title><input name=text value="Paid $9.50 at Cafe Uno &amp; Co"><button>go</button></form>');await q.click('button');await q.waitForTimeout(3500);
+console.log('shared:',await q.textContent('#d-ml',{timeout:3000}).catch(()=>'NO DIALOG'),'| url',q.url(),'|',urls.join(' ; '));
+console.log('overflow',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));await b.close()})().catch(e=>console.log('FAIL',e.message.slice(0,400)))

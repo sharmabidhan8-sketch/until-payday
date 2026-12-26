@@ -12,7 +12,7 @@ small,.m{color:var(--mute);font-size:.9rem}b{font-weight:600}
 svg.i{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.3em}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:max(16px,1rem)}select option{background:var(--bg);color:var(--ink)}textarea{height:90px;padding:10px 14px}
-input[type=color]{padding:5px;cursor:pointer}input[type=checkbox]{width:24px;height:24px;accent-color:var(--acc);flex:none}input[type=file]{padding:12px;height:auto}
+input[type=color]{padding:5px;cursor:pointer}[hidden]{display:none!important}input[type=checkbox],input[type=radio]{width:24px;height:24px;accent-color:var(--acc);flex:none}input[type=file]{padding:12px;height:auto}
 button{min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:23px;background:color-mix(in oklab,var(--ink) 6%,transparent);cursor:pointer;font-weight:500;transition:transform .15s,border-color .15s,background .15s}
 button:hover{border-color:color-mix(in oklab,var(--ink) 55%,transparent)}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
 .go{background:var(--acc);color:var(--on);border-color:transparent;font-weight:600}
@@ -81,7 +81,7 @@ main section.pg{padding-block:26px 90px}.pg h2+*{margin-top:18px}.gap{margin-top
 .pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.pre button{padding:6px 6px 10px;border-radius:16px;display:grid;gap:8px;font-size:.9rem}.pre button[aria-pressed=true]{border-color:var(--ink)}.pre button>i{height:66px;border-radius:11px;display:grid;place-items:center}.pre i i{width:34px;height:12px;border-radius:6px}
 /* dialogs */
 dialog{border:1px solid var(--line);border-radius:26px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 20px));max-height:calc(100% - 24px);padding:0}dialog::backdrop{background:#0b1b3a99}
-dialog form{display:grid;gap:16px;padding:24px}.mg{padding:14px 18px;margin-top:10px}.mg .two{margin-top:8px}dialog .top{height:200px;overflow:hidden}
+dialog form{display:grid;gap:16px;padding:24px}.er{color:#c2185b;font-weight:600}.er:empty{display:none}.mg{padding:14px 18px;margin-top:10px}.mg .two{margin-top:8px}dialog .top{height:200px;overflow:hidden}
 .end{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:var(--bg);margin:0 -24px -24px;padding:14px 24px 20px}.end .del{margin-right:auto}
 #d-amt.xl{height:84px;font:500 2.5rem/1 var(--disp),var(--font),sans-serif;letter-spacing:-.07em}
 .ver{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:color-mix(in oklab,var(--ink) 7%,var(--bg))}.ver .dot{width:46px;height:46px}.ver b{font-size:1.15rem;display:block;line-height:1.2}
